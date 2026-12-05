@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Família Carmesin · Equipe de agentes</title>
+  <meta name="description" content="A equipe de agentes internos da Carmesin: quem é quem e o que cada um faz." />
+  <meta name="theme-color" content="#0c0608" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>CARMESIN</span>
+    </a>
+    <nav class="filters" id="filters" aria-label="Filtrar por time"></nav>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <p class="eyebrow">Equipe interna</p>
+      <h1>Família <span>Carmesin</span></h1>
+      <p class="lead">Cada agente tem uma missão. Toque em um deles para ver o que ele faz e com quem trabalha.</p>
+      <label class="search">
+        <span class="sr-only">Buscar agente</span>
+        <input id="search" type="search" placeholder="Buscar por nome ou função…" autocomplete="off" />
+      </label>
+      <p class="count" id="count"></p>
+    </section>
+
+    <section class="leader" id="leader"></section>
+    <div id="teams"></div>
+    <p class="empty" id="empty" hidden>Nenhum agente encontrado.</p>
+  </main>
+
+  <footer class="foot">
+    <p>Funções planejadas para uso interno. Cada agente precisa das ferramentas e permissões certas para agir de verdade.</p>
+  </footer>
+
+  <dialog id="sheet" aria-labelledby="sheet-name">
+    <button class="close" id="close" aria-label="Fechar">×</button>
+    <div id="sheet-body"></div>
+  </dialog>
+
+  <script src="agents.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
