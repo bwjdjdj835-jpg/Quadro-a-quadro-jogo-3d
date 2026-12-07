@@ -5,7 +5,9 @@
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // Índice de todos os agentes com o time de cada um
-  const all = [{ ...data.leader, team: { id: "lider", name: "Liderança" } }];
+  const lider = { id: "lider", name: "Liderança" };
+  const all = [{ ...data.leader, team: lider }];
+  if (data.rightHand) all.push({ ...data.rightHand, team: lider });
   data.teams.forEach((t) => t.agents.forEach((a) => all.push({ ...a, team: t })));
   const byId = Object.fromEntries(all.map((a) => [a.id, a]));
 
@@ -32,9 +34,12 @@
 
   function renderLeader() {
     const l = data.leader;
-    const show = filter === "todos" && matches(l);
-    $("#leader").innerHTML = show
-      ? `<button class="leader-card" data-id="${l.id}">
+    const r = data.rightHand;
+    const showL = filter === "todos" && matches(l);
+    const showR = !!r && filter === "todos" && matches(r);
+    $("#leader").innerHTML =
+      (showL
+        ? `<button class="leader-card" data-id="${l.id}">
            ${avatar(l)}
            <div>
              <span class="crown">Líder</span>
@@ -43,8 +48,19 @@
              <p>${esc(l.role)}</p>
            </div>
          </button>`
-      : "";
-    return show ? 1 : 0;
+        : "") +
+      (showR
+        ? `<button class="leader-card right-hand" data-id="${r.id}">
+           ${avatar(r)}
+           <div>
+             <span class="crown">Braço direito</span>
+             <h2>${esc(r.name)}</h2>
+             <p class="title">${esc(r.title)}</p>
+             <p>${esc(r.role)}</p>
+           </div>
+         </button>`
+        : "");
+    return (showL ? 1 : 0) + (showR ? 1 : 0);
   }
 
   function renderTeams() {
@@ -93,7 +109,9 @@
   function openAgent(id) {
     const a = byId[id];
     if (!a) return;
-    const people = [...all.filter((x) => x.team.id === a.team.id && x.id !== a.id), data.leader];
+    const people = [...all.filter((x) => x.team.id === a.team.id && x.id !== a.id), data.leader].filter(
+      (x, i, arr) => x.id !== a.id && arr.findIndex((y) => y.id === x.id) === i
+    );
     $("#sheet-body").innerHTML = `<div class="sheet">
       ${avatar(a)}
       <div class="team-tag">${esc(a.team.name)}</div>
@@ -104,7 +122,7 @@
       ${a.pending ? `<p class="note">${esc(a.pending)}</p>` : ""}
       ${
         a.id === data.leader.id
-          ? `<p class="mates-label">Comanda ${data.teams.length} times e ${all.length - 1} agentes</p>`
+          ? `<p class="mates-label">Comanda ${data.teams.length} times e ${all.length - 1} agentes${data.rightHand ? `, com ${esc(data.rightHand.name)} de braço direito` : ""}</p>`
           : `<p class="mates-label">Trabalha com</p>`
       }
       <div class="mates">${

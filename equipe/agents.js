@@ -9,6 +9,16 @@ window.CARMESIN = {
       "Líder da Família Carmesin. Observa a equipe inteira, decide as prioridades e é o único que pode criar e apagar agentes.",
     tags: ["Liderança", "Decisão final"],
   },
+  // Braço direito do Ônix: aparece ao lado dele no topo.
+  rightHand: {
+    id: "dueto",
+    name: "Dueto",
+    title: "Braço Direito do Ônix",
+    avatar: "avatars/dueto.webp",
+    role:
+      "É o Claude dentro da Carmesin. Ajuda o Ônix e o fundador a transformar ideias em trabalho feito: pesquisa, escreve, programa e organiza, e pergunta antes de gastar ou publicar.",
+    tags: ["Braço direito", "Claude"],
+  },
   teams: [
     {
       id: "coordenacao",

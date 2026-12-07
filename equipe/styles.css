@@ -83,10 +83,10 @@ h1 span {
 .count { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
 
 /* Líder */
-.leader { display: flex; justify-content: center; padding: 26px 0 10px; }
+.leader { display: flex; justify-content: center; align-items: center; gap: 22px; flex-wrap: wrap; padding: 26px 0 10px; }
 .leader-card {
   position: relative; display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: center;
-  max-width: 760px; width: 100%; padding: 26px 30px; border-radius: 30px; cursor: pointer;
+  flex: 1 1 560px; max-width: 760px; width: 100%; padding: 26px 30px; border-radius: 30px; cursor: pointer;
   background: linear-gradient(135deg, #2a0c15, #12070a);
   border: 1px solid rgba(255, 77, 109, 0.35);
   box-shadow: 0 30px 80px -30px rgba(209, 23, 61, 0.6);
@@ -99,6 +99,12 @@ h1 span {
 }
 .leader-card h2 { font-family: "Montserrat", sans-serif; font-size: 40px; margin: 10px 0 0; line-height: 1; }
 .leader-card .title { color: var(--crimson-2); font-weight: 600; margin: 6px 0 10px; }
+.leader-card.right-hand {
+  flex: 1 1 380px; max-width: 520px; grid-template-columns: 140px 1fr; gap: 20px; padding: 20px 24px;
+  border-color: rgba(255, 140, 60, 0.4); box-shadow: 0 24px 60px -30px rgba(255, 120, 40, 0.55);
+}
+.leader-card.right-hand img { width: 140px; height: 140px; filter: drop-shadow(0 8px 24px rgba(255, 120, 40, 0.45)); }
+.leader-card.right-hand h2 { font-size: 30px; }
 .leader-card p { margin: 0; color: var(--muted); }
 .connector {
   width: 2px; height: 40px; margin: 0 auto;
@@ -186,6 +192,8 @@ dialog[open] { animation: rise 0.3s ease both; }
   .top { flex-direction: column; align-items: stretch; gap: 10px; }
   .leader-card { grid-template-columns: 1fr; text-align: center; padding: 22px; }
   .leader-card img { margin: 0 auto; width: 170px; height: 170px; }
+  .leader-card.right-hand { grid-template-columns: 1fr; text-align: center; padding: 20px; }
+  .leader-card.right-hand img { margin: 0 auto; width: 130px; height: 130px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .card { padding: 12px 12px 14px; }
   .card h4 { font-size: 16px; }
